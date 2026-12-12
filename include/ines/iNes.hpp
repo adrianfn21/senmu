@@ -1,6 +1,7 @@
 #ifndef NES_EMULATOR_INES_HPP
 #define NES_EMULATOR_INES_HPP
 
+#include <cstdint>
 #include <string>
 #include <vector>
 

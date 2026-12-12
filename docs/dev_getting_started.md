@@ -2,10 +2,6 @@
 
 These are all the tools I used to develop this emulator and a really quick guide on how to use each one.
 
-## Environment: CLion + WSL
-
-TODO
-
 ## Debugging: GDB + Sanitizers
 
 GDB is a debugger for C++ that lets us execute a program step by step, inspect variables, and so on. To use it, we can
@@ -50,7 +46,6 @@ by invoking Vcpkg.
 - CMake integration (Linux)
     - `cmake -B [build directory] -S . -DCMAKE_TOOLCHAIN_FILE=[path to vcpkg]/scripts/buildsystems/vcpkg.cmake`
     - `cmake --build [build directory]`
-- TODO: CMake integration on Windows
 
 Tutorial: [How to Use Vcpkg to Manage C++ Dependencies](https://www.youtube.com/watch?r_V=lC1ymQYAPrA)
 
@@ -113,14 +108,38 @@ the [official documentation](https://clang.llvm.org/docs/ClangFormat.html).
 
 # Building the Project
 
+Requirements: CMake 3.25 or newer, a C++20 compiler and Vcpkg. The dependencies (SFML, Catch2, argparse) are listed in
+`vcpkg.json` and installed by Vcpkg the first time you build.
+
+```sh
+cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=<path-to-vcpkg>/scripts/buildsystems/vcpkg.cmake
+cmake --build build
+```
+
+- If `CMAKE_TOOLCHAIN_FILE` is not given, CMake looks for Vcpkg in `./vcpkg`.
+- Build types (`-DCMAKE_BUILD_TYPE=...`): `Release` (default), `Debug` and `Sanitizer` (ASan + UBSan).
+- The emulator executable is generated at `build/src/NES_SFML`.
+
+Notes:
+
 - The first time Vcpkg downloads and resolves all dependencies, it will take a while—possibly more than 10 minutes.
 - Additional dependencies may need to be resolved as errors arise.
     - On Ubuntu,
-      install: `sudo apt install autoconf libtool libx11-dev libxrandr-dev libxcursor-dev libxi-dev libudev-dev libgl1-mesa-dev`
+      install: `sudo apt install autoconf autoconf-archive libtool libx11-dev libxrandr-dev libxcursor-dev libxi-dev libudev-dev libgl1-mesa-dev`
     - On other operating systems, the error description should specify exactly which additional packages you need to
       install.
     - If an error occurs while building with CMake for the first time, simply try building again. It may work on the
       next attempt (I think this is due to a bug in SFML's CMake configuration).
+
+# Running the Tests
+
+The test executables (`cpu_tests`, `nestest` and `ppu_tests`) load `roms/testing/nestest.nes`. It is not included in
+the repository (`roms/` is ignored by git), so CMake downloads it during configuration and verifies its SHA-256 hash. If
+the download fails (e.g. offline), place the ROM there manually. Then run:
+
+```sh
+ctest --test-dir build
+```
 
 # About the Emulator
 

@@ -11,4 +11,4 @@ target_include_directories(NES_SFML PRIVATE ${INCLUDE_DIR})
 #======================= LINK LIBRARIES ========================#
 target_link_libraries(NES_SFML PRIVATE nes_core)
 target_link_libraries(NES_SFML PRIVATE ines)
-target_link_libraries(NES_SFML PRIVATE sfml-system sfml-graphics sfml-window sfml-audio)
+target_link_libraries(NES_SFML PRIVATE sfml-system sfml-graphics sfml-window)

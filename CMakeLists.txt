@@ -25,7 +25,6 @@ if (EXISTS ${CMAKE_TOOLCHAIN_FILE})
     message(CHECK_PASS "found at ${CMAKE_TOOLCHAIN_FILE}")
 else ()
     message(FATAL_ERROR "vcpkg is required and cannot be found at ${CMAKE_TOOLCHAIN_FILE}")
-    message(FATAL_ERROR "Run 'git submodule update --init --recursive && ./vcpkg/bootstrap-vcpkg.sh' to fetch and configure vcpkg")
     return()
 endif ()
 
